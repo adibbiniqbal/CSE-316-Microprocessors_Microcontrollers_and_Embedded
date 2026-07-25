@@ -1,0 +1,114 @@
+.MODEL SMALL
+.DATA
+
+ARR DB ?
+
+.CODE
+
+MAIN PROC
+	MOV AX, @DATA
+	MOV DS,AX
+	
+	MOV AH,1
+	INT 21H
+	SUB AL,'0'
+	MOV BL,AL
+	MOV BH,0
+	
+	;NEW LINE
+	MOV AH,2
+	MOV DL,0DH
+	INT 21H
+	MOV DL,0AH
+	INT 21H
+	
+	   
+	
+	MOV CL,BL
+	MOV CH,0
+	MOV AH,1
+	MOV SI,0
+INPUT:
+    INT 21H
+    MOV ARR[SI],AL
+    INC SI
+    LOOP INPUT
+    
+    
+    
+    ;NEW LINE
+	MOV AH,2
+	MOV DL,0DH
+	INT 21H
+	MOV DL,0AH
+	INT 21H
+	
+	
+	;INPUT CL
+	MOV AH,1
+	INT 21H
+	MOV CL,AL
+	
+	
+	;NEW LINE
+	MOV AH,2
+	MOV DL,0DH
+	INT 21H
+	MOV DL,0AH
+	INT 21H
+	
+	;INPUT CH
+	MOV AH,1
+	INT 21H
+	MOV CH,AL
+	        
+	;SIZE CX
+	;SEARCH VAL AL
+	;REPLACE VAL AH
+	MOV AX,CX
+	MOV CX,BX
+	MOV SI,0
+	
+REPLACE:
+    CMP AL,ARR[SI]
+    JNE SKIP
+    MOV ARR[SI],AH
+    
+SKIP:
+    INC SI
+    LOOP REPLACE    
+    
+	
+	
+	
+    ;NEW LINE
+	MOV AH,2
+	MOV DL,0DH
+	INT 21H
+	MOV DL,0AH
+	INT 21H
+	    
+    
+    MOV CL,BL
+    MOV CH,0
+    MOV AH,2
+    MOV SI,0
+OUTPUT:
+    MOV DL,ARR[SI]
+    INT 21H
+    MOV DL,' '
+    INT 21H
+    INC SI
+    LOOP OUTPUT
+    
+    
+
+	MOV AH, 04CH
+	INT 21H
+MAIN ENDP
+
+END MAIN
+
+
+
+

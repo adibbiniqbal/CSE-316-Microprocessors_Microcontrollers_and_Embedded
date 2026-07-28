@@ -1,0 +1,73 @@
+.MODEL SMALL
+.DATA
+
+ARR DB 1,2,3,4
+SIZE DB 4
+ASC DB 0
+DSC DB 0
+MSG1 DB 'ASCENDING$'
+MSG2 DB 'DESCENDING$'
+MSG3 DB 'NOT SORTED$'
+
+.CODE
+
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+    MOV CL, SIZE
+    MOV CH, 0
+    DEC CX
+    XOR SI, SI
+LOOP_ARR:  
+    MOV AL, ARR[SI]
+    MOV BL, ARR[SI + 1]  
+    INC SI
+    CMP AL, BL
+    JL ASC_SET
+    JG DSC_SET
+    JE END_IF
+    JMP END_IF 
+ASC_SET:
+    CMP DSC, 1
+    JE FAILED
+    MOV ASC, 1
+    JMP END_IF
+DSC_SET:
+    CMP ASC, 1
+    JE FAILED
+    MOV DSC, 1 
+END_IF:
+    LOOP LOOP_ARR
+
+    CMP ASC, 1
+    JE ASC_PRINT
+    CMP DSC, 1
+    JE DSC_PRINT
+    JMP FAILED
+ASC_PRINT:
+    LEA DX, MSG1
+    MOV AH, 09H
+    INT 21H
+    JMP END_P
+DSC_PRINT:
+    LEA DX, MSG2
+    MOV AH, 09H
+    INT 21H
+    JMP END_P 
+FAILED:
+    LEA DX, MSG3
+    MOV AH, 09H
+    INT 21H   
+END_P:
+    MOV AH, 4CH
+    INT 21H
+    
+    
+
+MAIN ENDP
+
+END MAIN
+
+
+
+

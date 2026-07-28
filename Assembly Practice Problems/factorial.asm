@@ -1,0 +1,78 @@
+.MODEL SMALL
+.DATA
+
+CR DB 0DH
+LF DB 0AH
+MSG DB 'FACTORIAL IS $'
+
+.CODE
+
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+    MOV AH, 1
+    INT 21H
+    SUB AL, '0'
+    XOR AH, AH
+    CALL FACT 
+    CALL NEW_LINE
+    PUSH AX
+    MOV AH, 09H
+    LEA DX, MSG
+    INT 21H
+    POP AX
+    CALL PRINT_AL
+
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+
+FACT PROC
+    CMP AX, 1
+    JE BASE
+    PUSH AX
+    DEC AX
+    CALL FACT
+    POP BX
+    MUL BX
+    RET  
+    
+BASE:
+    RET
+    
+FACT ENDP
+
+NEW_LINE PROC
+    PUSH AX
+    MOV AH, 2
+    MOV DL, CR
+    INT 21H
+    MOV DL, LF
+    INT 21H
+    POP AX
+    RET    
+NEW_LINE ENDP
+
+PRINT_AL PROC
+    AAM 
+    MOV BX, AX
+    CMP BH, 0
+    JE ONE_PRINT
+    MOV AH, 2 
+    ADD BH, '0'
+    MOV DL, BH
+    INT 21H
+ONE_PRINT:
+    MOV AH, 2
+    ADD BL, '0'
+    MOV DL, BL
+    INT 21H
+    RET
+PRINT_AL ENDP
+
+END MAIN
+
+
+
+

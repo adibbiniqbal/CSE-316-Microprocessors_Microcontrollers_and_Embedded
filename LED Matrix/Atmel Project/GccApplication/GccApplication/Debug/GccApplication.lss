@@ -3,29 +3,29 @@ GccApplication.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         000001bc  00000000  00000000  00000074  2**1
+  0 .text         00000148  00000000  00000000  00000074  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  1 .data         00000008  00800060  000001bc  00000230  2**0
+  1 .data         00000008  00800060  00000148  000001bc  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .comment      00000030  00000000  00000000  00000238  2**0
+  2 .comment      00000030  00000000  00000000  000001c4  2**0
                   CONTENTS, READONLY
-  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000268  2**2
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000001f4  2**2
                   CONTENTS, READONLY
-  4 .debug_aranges 00000038  00000000  00000000  000002a4  2**0
+  4 .debug_aranges 00000030  00000000  00000000  00000230  2**0
                   CONTENTS, READONLY, DEBUGGING
-  5 .debug_info   000007d4  00000000  00000000  000002dc  2**0
+  5 .debug_info   0000072b  00000000  00000000  00000260  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_abbrev 00000657  00000000  00000000  00000ab0  2**0
+  6 .debug_abbrev 00000625  00000000  00000000  0000098b  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_line   00000385  00000000  00000000  00001107  2**0
+  7 .debug_line   00000326  00000000  00000000  00000fb0  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_frame  00000070  00000000  00000000  0000148c  2**2
+  8 .debug_frame  00000050  00000000  00000000  000012d8  2**2
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_str    000003ba  00000000  00000000  000014fc  2**0
+  9 .debug_str    0000039f  00000000  00000000  00001328  2**0
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_loc    000001a9  00000000  00000000  000018b6  2**0
+ 10 .debug_loc    00000105  00000000  00000000  000016c7  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_ranges 00000070  00000000  00000000  00001a5f  2**0
+ 11 .debug_ranges 00000038  00000000  00000000  000017cc  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -65,7 +65,7 @@ Disassembly of section .text:
   60:	10 e0       	ldi	r17, 0x00	; 0
   62:	a0 e6       	ldi	r26, 0x60	; 96
   64:	b0 e0       	ldi	r27, 0x00	; 0
-  66:	ec eb       	ldi	r30, 0xBC	; 188
+  66:	e8 e4       	ldi	r30, 0x48	; 72
   68:	f1 e0       	ldi	r31, 0x01	; 1
   6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
   6c:	05 90       	lpm	r0, Z+
@@ -73,8 +73,8 @@ Disassembly of section .text:
   70:	a8 36       	cpi	r26, 0x68	; 104
   72:	b1 07       	cpc	r27, r17
   74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
-  76:	0e 94 a5 00 	call	0x14a	; 0x14a <main>
-  7a:	0c 94 dc 00 	jmp	0x1b8	; 0x1b8 <_exit>
+  76:	0e 94 91 00 	call	0x122	; 0x122 <main>
+  7a:	0c 94 a2 00 	jmp	0x144	; 0x144 <_exit>
 
 0000007e <__bad_interrupt>:
   7e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
@@ -95,267 +95,175 @@ static void disable_jtag(void) {
   8c:	84 bf       	out	0x34, r24	; 52
   8e:	08 95       	ret
 
-00000090 <rotate_right>:
-	return (uint8_t)((val << shift) | (val >> (8 - shift)));
-}
-
-// Right bit-rotation helper function
-static uint8_t rotate_right(uint8_t val, uint8_t shift) {
-	shift &= 7; // Clamp shift count between 0-7
-  90:	67 70       	andi	r22, 0x07	; 7
-	if (shift == 0) return val;
-  92:	89 f0       	breq	.+34     	; 0xb6 <rotate_right+0x26>
-	return (uint8_t)((val >> shift) | (val << (8 - shift)));
-  94:	26 2f       	mov	r18, r22
-  96:	30 e0       	ldi	r19, 0x00	; 0
-  98:	98 2f       	mov	r25, r24
-  9a:	01 c0       	rjmp	.+2      	; 0x9e <rotate_right+0xe>
-  9c:	96 95       	lsr	r25
-  9e:	6a 95       	dec	r22
-  a0:	ea f7       	brpl	.-6      	; 0x9c <rotate_right+0xc>
-  a2:	31 95       	neg	r19
-  a4:	21 95       	neg	r18
-  a6:	31 09       	sbc	r19, r1
-  a8:	27 70       	andi	r18, 0x07	; 7
-  aa:	33 27       	eor	r19, r19
-  ac:	01 c0       	rjmp	.+2      	; 0xb0 <rotate_right+0x20>
-  ae:	88 0f       	add	r24, r24
-  b0:	2a 95       	dec	r18
-  b2:	ea f7       	brpl	.-6      	; 0xae <rotate_right+0x1e>
-  b4:	89 2b       	or	r24, r25
-}
-  b6:	08 95       	ret
-
-000000b8 <display_frame>:
-	0b00010000
+00000090 <display_frame>:
+	0b00000001
 };
 
 // Function to scan and render the matrix for a brief moment (Persistence of Vision)
 // color: 'R' = Red, 'G' = Green
 static void display_frame(const uint8_t frame[], char color, uint16_t duration_ms) {
-  b8:	cf 93       	push	r28
-  ba:	df 93       	push	r29
-  bc:	fc 01       	movw	r30, r24
+  90:	cf 93       	push	r28
+  92:	df 93       	push	r29
+  94:	fc 01       	movw	r30, r24
 	uint16_t cycles = duration_ms / 16; // ~16ms total per full 8-row scan cycle
-  be:	52 95       	swap	r21
-  c0:	42 95       	swap	r20
-  c2:	4f 70       	andi	r20, 0x0F	; 15
-  c4:	45 27       	eor	r20, r21
-  c6:	5f 70       	andi	r21, 0x0F	; 15
-  c8:	45 27       	eor	r20, r21
+  96:	52 95       	swap	r21
+  98:	42 95       	swap	r20
+  9a:	4f 70       	andi	r20, 0x0F	; 15
+  9c:	45 27       	eor	r20, r21
+  9e:	5f 70       	andi	r21, 0x0F	; 15
+  a0:	45 27       	eor	r20, r21
 	if (cycles == 0) cycles = 1;         // Safeguard to ensure at least one scan occurs
-  ca:	41 15       	cp	r20, r1
-  cc:	51 05       	cpc	r21, r1
-  ce:	11 f4       	brne	.+4      	; 0xd4 <display_frame+0x1c>
-  d0:	41 e0       	ldi	r20, 0x01	; 1
-  d2:	50 e0       	ldi	r21, 0x00	; 0
+  a2:	41 15       	cp	r20, r1
+  a4:	51 05       	cpc	r21, r1
+  a6:	11 f4       	brne	.+4      	; 0xac <display_frame+0x1c>
+  a8:	41 e0       	ldi	r20, 0x01	; 1
+  aa:	50 e0       	ldi	r21, 0x00	; 0
 	
 	for (uint16_t c = 0; c < cycles; c++) {
-  d4:	a0 e0       	ldi	r26, 0x00	; 0
-  d6:	b0 e0       	ldi	r27, 0x00	; 0
-  d8:	32 c0       	rjmp	.+100    	; 0x13e <display_frame+0x86>
+  ac:	a0 e0       	ldi	r26, 0x00	; 0
+  ae:	b0 e0       	ldi	r27, 0x00	; 0
+  b0:	32 c0       	rjmp	.+100    	; 0x116 <display_frame+0x86>
 		for (uint8_t row = 0; row < 8; row++) {
 			// 1. Turn on active row (Active HIGH)
 			PORTA = (1 << row);
-  da:	21 e0       	ldi	r18, 0x01	; 1
-  dc:	30 e0       	ldi	r19, 0x00	; 0
-  de:	09 2e       	mov	r0, r25
-  e0:	02 c0       	rjmp	.+4      	; 0xe6 <display_frame+0x2e>
-  e2:	22 0f       	add	r18, r18
-  e4:	33 1f       	adc	r19, r19
-  e6:	0a 94       	dec	r0
-  e8:	e2 f7       	brpl	.-8      	; 0xe2 <display_frame+0x2a>
-  ea:	2b bb       	out	0x1b, r18	; 27
+  b2:	21 e0       	ldi	r18, 0x01	; 1
+  b4:	30 e0       	ldi	r19, 0x00	; 0
+  b6:	09 2e       	mov	r0, r25
+  b8:	02 c0       	rjmp	.+4      	; 0xbe <display_frame+0x2e>
+  ba:	22 0f       	add	r18, r18
+  bc:	33 1f       	adc	r19, r19
+  be:	0a 94       	dec	r0
+  c0:	e2 f7       	brpl	.-8      	; 0xba <display_frame+0x2a>
+  c2:	2b bb       	out	0x1b, r18	; 27
 			
 			// 2. Active LOW for columns (Invert bits because 0 lights up cathode)
 			if (color == 'R' || color == 'r') {
-  ec:	62 35       	cpi	r22, 0x52	; 82
-  ee:	11 f0       	breq	.+4      	; 0xf4 <display_frame+0x3c>
-  f0:	62 37       	cpi	r22, 0x72	; 114
-  f2:	49 f4       	brne	.+18     	; 0x106 <display_frame+0x4e>
+  c4:	62 35       	cpi	r22, 0x52	; 82
+  c6:	11 f0       	breq	.+4      	; 0xcc <display_frame+0x3c>
+  c8:	62 37       	cpi	r22, 0x72	; 114
+  ca:	49 f4       	brne	.+18     	; 0xde <display_frame+0x4e>
 				PORTB = ~frame[row]; // Red ON
-  f4:	ef 01       	movw	r28, r30
-  f6:	c9 0f       	add	r28, r25
-  f8:	d1 1d       	adc	r29, r1
-  fa:	28 81       	ld	r18, Y
-  fc:	20 95       	com	r18
-  fe:	28 bb       	out	0x18, r18	; 24
+  cc:	ef 01       	movw	r28, r30
+  ce:	c9 0f       	add	r28, r25
+  d0:	d1 1d       	adc	r29, r1
+  d2:	28 81       	ld	r18, Y
+  d4:	20 95       	com	r18
+  d6:	28 bb       	out	0x18, r18	; 24
 				PORTC = 0xFF;        // Green OFF
- 100:	2f ef       	ldi	r18, 0xFF	; 255
- 102:	25 bb       	out	0x15, r18	; 21
- 104:	0c c0       	rjmp	.+24     	; 0x11e <display_frame+0x66>
+  d8:	2f ef       	ldi	r18, 0xFF	; 255
+  da:	25 bb       	out	0x15, r18	; 21
+  dc:	0c c0       	rjmp	.+24     	; 0xf6 <display_frame+0x66>
 				} else if (color == 'G' || color == 'g') {
- 106:	67 34       	cpi	r22, 0x47	; 71
- 108:	11 f0       	breq	.+4      	; 0x10e <display_frame+0x56>
- 10a:	67 36       	cpi	r22, 0x67	; 103
- 10c:	41 f4       	brne	.+16     	; 0x11e <display_frame+0x66>
+  de:	67 34       	cpi	r22, 0x47	; 71
+  e0:	11 f0       	breq	.+4      	; 0xe6 <display_frame+0x56>
+  e2:	67 36       	cpi	r22, 0x67	; 103
+  e4:	41 f4       	brne	.+16     	; 0xf6 <display_frame+0x66>
 				PORTB = 0xFF;        // Red OFF
- 10e:	8f ef       	ldi	r24, 0xFF	; 255
- 110:	88 bb       	out	0x18, r24	; 24
+  e6:	8f ef       	ldi	r24, 0xFF	; 255
+  e8:	88 bb       	out	0x18, r24	; 24
 				PORTC = ~frame[row]; // Green ON
- 112:	ef 01       	movw	r28, r30
- 114:	c9 0f       	add	r28, r25
- 116:	d1 1d       	adc	r29, r1
- 118:	28 81       	ld	r18, Y
- 11a:	20 95       	com	r18
- 11c:	25 bb       	out	0x15, r18	; 21
+  ea:	ef 01       	movw	r28, r30
+  ec:	c9 0f       	add	r28, r25
+  ee:	d1 1d       	adc	r29, r1
+  f0:	28 81       	ld	r18, Y
+  f2:	20 95       	com	r18
+  f4:	25 bb       	out	0x15, r18	; 21
 	#else
 		//round up by default
 		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
 	#endif
 
 	__builtin_avr_delay_cycles(__ticks_dc);
- 11e:	c3 ef       	ldi	r28, 0xF3	; 243
- 120:	d1 e0       	ldi	r29, 0x01	; 1
- 122:	21 97       	sbiw	r28, 0x01	; 1
- 124:	f1 f7       	brne	.-4      	; 0x122 <display_frame+0x6a>
- 126:	00 c0       	rjmp	.+0      	; 0x128 <display_frame+0x70>
- 128:	00 00       	nop
+  f6:	c3 ef       	ldi	r28, 0xF3	; 243
+  f8:	d1 e0       	ldi	r29, 0x01	; 1
+  fa:	21 97       	sbiw	r28, 0x01	; 1
+  fc:	f1 f7       	brne	.-4      	; 0xfa <display_frame+0x6a>
+  fe:	00 c0       	rjmp	.+0      	; 0x100 <display_frame+0x70>
+ 100:	00 00       	nop
 
 			// Persistence of vision delay per row (~2ms)
 			_delay_ms(2);
 
 			// Turn off all rows/cols to prevent ghosting
 			PORTA = 0x00;
- 12a:	1b ba       	out	0x1b, r1	; 27
+ 102:	1b ba       	out	0x1b, r1	; 27
 			PORTB = 0xFF;
- 12c:	2f ef       	ldi	r18, 0xFF	; 255
- 12e:	28 bb       	out	0x18, r18	; 24
+ 104:	2f ef       	ldi	r18, 0xFF	; 255
+ 106:	28 bb       	out	0x18, r18	; 24
 			PORTC = 0xFF;
- 130:	25 bb       	out	0x15, r18	; 21
+ 108:	25 bb       	out	0x15, r18	; 21
 static void display_frame(const uint8_t frame[], char color, uint16_t duration_ms) {
 	uint16_t cycles = duration_ms / 16; // ~16ms total per full 8-row scan cycle
 	if (cycles == 0) cycles = 1;         // Safeguard to ensure at least one scan occurs
 	
 	for (uint16_t c = 0; c < cycles; c++) {
 		for (uint8_t row = 0; row < 8; row++) {
- 132:	9f 5f       	subi	r25, 0xFF	; 255
- 134:	01 c0       	rjmp	.+2      	; 0x138 <display_frame+0x80>
- 136:	90 e0       	ldi	r25, 0x00	; 0
- 138:	98 30       	cpi	r25, 0x08	; 8
- 13a:	78 f2       	brcs	.-98     	; 0xda <display_frame+0x22>
+ 10a:	9f 5f       	subi	r25, 0xFF	; 255
+ 10c:	01 c0       	rjmp	.+2      	; 0x110 <display_frame+0x80>
+ 10e:	90 e0       	ldi	r25, 0x00	; 0
+ 110:	98 30       	cpi	r25, 0x08	; 8
+ 112:	78 f2       	brcs	.-98     	; 0xb2 <display_frame+0x22>
 // color: 'R' = Red, 'G' = Green
 static void display_frame(const uint8_t frame[], char color, uint16_t duration_ms) {
 	uint16_t cycles = duration_ms / 16; // ~16ms total per full 8-row scan cycle
 	if (cycles == 0) cycles = 1;         // Safeguard to ensure at least one scan occurs
 	
 	for (uint16_t c = 0; c < cycles; c++) {
- 13c:	11 96       	adiw	r26, 0x01	; 1
- 13e:	a4 17       	cp	r26, r20
- 140:	b5 07       	cpc	r27, r21
- 142:	c8 f3       	brcs	.-14     	; 0x136 <display_frame+0x7e>
+ 114:	11 96       	adiw	r26, 0x01	; 1
+ 116:	a4 17       	cp	r26, r20
+ 118:	b5 07       	cpc	r27, r21
+ 11a:	c8 f3       	brcs	.-14     	; 0x10e <display_frame+0x7e>
 			PORTA = 0x00;
 			PORTB = 0xFF;
 			PORTC = 0xFF;
 		}
 	}
 }
- 144:	df 91       	pop	r29
- 146:	cf 91       	pop	r28
- 148:	08 95       	ret
+ 11c:	df 91       	pop	r29
+ 11e:	cf 91       	pop	r28
+ 120:	08 95       	ret
 
-0000014a <main>:
-	shift &= 7; // Clamp shift count between 0-7
+00000122 <main>:
 	if (shift == 0) return val;
 	return (uint8_t)((val >> shift) | (val << (8 - shift)));
 }
 
 int main(void) {
- 14a:	cf 93       	push	r28
- 14c:	df 93       	push	r29
- 14e:	cd b7       	in	r28, 0x3d	; 61
- 150:	de b7       	in	r29, 0x3e	; 62
- 152:	28 97       	sbiw	r28, 0x08	; 8
- 154:	0f b6       	in	r0, 0x3f	; 63
- 156:	f8 94       	cli
- 158:	de bf       	out	0x3e, r29	; 62
- 15a:	0f be       	out	0x3f, r0	; 63
- 15c:	cd bf       	out	0x3d, r28	; 61
 	disable_jtag(); // Disable JTAG interface on PORTC
- 15e:	0e 94 41 00 	call	0x82	; 0x82 <disable_jtag>
+ 122:	0e 94 41 00 	call	0x82	; 0x82 <disable_jtag>
 
 	// Set PORTA, PORTB, PORTC as outputs
 	DDRA = 0xFF;
- 162:	8f ef       	ldi	r24, 0xFF	; 255
- 164:	8a bb       	out	0x1a, r24	; 26
+ 126:	8f ef       	ldi	r24, 0xFF	; 255
+ 128:	8a bb       	out	0x1a, r24	; 26
 	DDRB = 0xFF;
- 166:	87 bb       	out	0x17, r24	; 23
+ 12a:	87 bb       	out	0x17, r24	; 23
 	DDRC = 0xFF;
- 168:	84 bb       	out	0x14, r24	; 20
+ 12c:	84 bb       	out	0x14, r24	; 20
 
 	// Initial state: Rows LOW, Cols HIGH (All OFF)
 	PORTA = 0x00;
- 16a:	1b ba       	out	0x1b, r1	; 27
+ 12e:	1b ba       	out	0x1b, r1	; 27
 	PORTB = 0xFF;
- 16c:	88 bb       	out	0x18, r24	; 24
+ 130:	88 bb       	out	0x18, r24	; 24
 	PORTC = 0xFF;
- 16e:	85 bb       	out	0x15, r24	; 21
-			
-			} else if (mode == 3) {
-			// PART 3: Rotating Display (Left or Right)
-			uint8_t rotated_pattern[8];
-			
-			for (uint8_t shift = 0; shift < 8; shift++) {
- 170:	e1 2c       	mov	r14, r1
- 172:	1e c0       	rjmp	.+60     	; 0x1b0 <main+0x66>
-				for (uint8_t i = 0; i < 8; i++) {
-					if (rotation_direction == 'L' || rotation_direction == 'l') {
-						rotated_pattern[i] = rotate_left(pattern[i], shift);
-						} else {
-						rotated_pattern[i] = rotate_right(pattern[i], shift);
- 174:	0f 2d       	mov	r16, r15
- 176:	10 e0       	ldi	r17, 0x00	; 0
- 178:	f8 01       	movw	r30, r16
- 17a:	e0 5a       	subi	r30, 0xA0	; 160
- 17c:	ff 4f       	sbci	r31, 0xFF	; 255
- 17e:	6e 2d       	mov	r22, r14
- 180:	80 81       	ld	r24, Z
- 182:	0e 94 48 00 	call	0x90	; 0x90 <rotate_right>
- 186:	e1 e0       	ldi	r30, 0x01	; 1
- 188:	f0 e0       	ldi	r31, 0x00	; 0
- 18a:	ec 0f       	add	r30, r28
- 18c:	fd 1f       	adc	r31, r29
- 18e:	e0 0f       	add	r30, r16
- 190:	f1 1f       	adc	r31, r17
- 192:	80 83       	st	Z, r24
-			} else if (mode == 3) {
-			// PART 3: Rotating Display (Left or Right)
-			uint8_t rotated_pattern[8];
-			
-			for (uint8_t shift = 0; shift < 8; shift++) {
-				for (uint8_t i = 0; i < 8; i++) {
- 194:	f3 94       	inc	r15
- 196:	01 c0       	rjmp	.+2      	; 0x19a <main+0x50>
- 198:	f1 2c       	mov	r15, r1
- 19a:	87 e0       	ldi	r24, 0x07	; 7
- 19c:	8f 15       	cp	r24, r15
- 19e:	50 f7       	brcc	.-44     	; 0x174 <main+0x2a>
-						} else {
-						rotated_pattern[i] = rotate_right(pattern[i], shift);
-					}
-				}
-				// Display each frame of rotation for 200ms
-				display_frame(rotated_pattern, selected_color, 200);
- 1a0:	48 ec       	ldi	r20, 0xC8	; 200
- 1a2:	50 e0       	ldi	r21, 0x00	; 0
- 1a4:	62 e5       	ldi	r22, 0x52	; 82
- 1a6:	ce 01       	movw	r24, r28
- 1a8:	01 96       	adiw	r24, 0x01	; 1
- 1aa:	0e 94 5c 00 	call	0xb8	; 0xb8 <display_frame>
-			
-			} else if (mode == 3) {
-			// PART 3: Rotating Display (Left or Right)
-			uint8_t rotated_pattern[8];
-			
-			for (uint8_t shift = 0; shift < 8; shift++) {
- 1ae:	e3 94       	inc	r14
- 1b0:	87 e0       	ldi	r24, 0x07	; 7
- 1b2:	8e 15       	cp	r24, r14
- 1b4:	88 f7       	brcc	.-30     	; 0x198 <main+0x4e>
- 1b6:	dc cf       	rjmp	.-72     	; 0x170 <main+0x26>
+ 132:	85 bb       	out	0x15, r24	; 21
+	// =========================================================================
 
-000001b8 <_exit>:
- 1b8:	f8 94       	cli
+	while (1) {
+		if (mode == 1) {
+			// PART 1: Static Display
+			display_frame(pattern, selected_color, 100);
+ 134:	44 e6       	ldi	r20, 0x64	; 100
+ 136:	50 e0       	ldi	r21, 0x00	; 0
+ 138:	62 e5       	ldi	r22, 0x52	; 82
+ 13a:	80 e6       	ldi	r24, 0x60	; 96
+ 13c:	90 e0       	ldi	r25, 0x00	; 0
+ 13e:	0e 94 48 00 	call	0x90	; 0x90 <display_frame>
+ 142:	f8 cf       	rjmp	.-16     	; 0x134 <main+0x12>
 
-000001ba <__stop_program>:
- 1ba:	ff cf       	rjmp	.-2      	; 0x1ba <__stop_program>
+00000144 <_exit>:
+ 144:	f8 94       	cli
+
+00000146 <__stop_program>:
+ 146:	ff cf       	rjmp	.-2      	; 0x146 <__stop_program>

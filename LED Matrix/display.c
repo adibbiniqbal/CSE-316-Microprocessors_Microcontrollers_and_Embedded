@@ -11,14 +11,14 @@ static void disable_jtag(void) {
 // Custom 8x8 character pattern (e.g., Letter 'A')
 // 1 = LED ON, 0 = LED OFF
 static const uint8_t pattern[8] = {
-    0b01111100,
-    0b00010000,
-    0b00010000,
-    0b00010000,
-    0b00010000,
-    0b00010000,
-    0b00010000,
-    0b00010000
+    0b00111100,
+    0b01000010, 
+    0b01000010, 
+    0b01000010,
+    0b01001010, 
+    0b01000100, 
+    0b00111010, 
+    0b00000001 
 };
 
 // Function to scan and render the matrix for a brief moment (Persistence of Vision)
@@ -82,7 +82,7 @@ int main(void) {
     // =========================================================================
     // LAB CONTROLS (Modify these variables as assigned by your teacher):
     // =========================================================================
-    uint8_t mode = 3;              // 1 = Static, 2 = Flash, 3 = Rotation
+    uint8_t mode = 1;              // 1 = Static, 2 = Flash, 3 = Rotation
     char selected_color = 'R';     // 'R' for Red, 'G' for Green
     char rotation_direction = 'R';  // 'L' for Left, 'R' for Right
     // =========================================================================
